@@ -24,7 +24,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-We change Dynamic Locomotion in memory, only in the build that is listed above. These are the problems and what we do about them.
+We change [Dynamic Locomotion](https://www.patreon.com/c/MrRealistic) in memory, only in the build that is listed above. These are the problems and what we do about them.
 
 **Climbing**
 
@@ -42,7 +42,7 @@ We change Dynamic Locomotion in memory, only in the build that is listed above. 
 - **Speed.** When CJ is stuck in a jump, the mod gives him more speed in every frame, up to 35 m/s. He is hurt when he lands with more than 12.5 m/s, and he could be thrown 2 m into the air. We limit the speed over the ground and upwards.
 - **Short drops.** When he walks off something low, he now has the animation of a hop and not that of a fall.
 
-Dynamic Locomotion also creates messages about its decisions that are normally not written anywhere. We write them to our log.
+[Dynamic Locomotion](https://www.patreon.com/c/MrRealistic) also creates messages about its decisions that are normally not written anywhere. We write them to our log.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -75,7 +75,7 @@ The offsets count from the start of the loaded file:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
