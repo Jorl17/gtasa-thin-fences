@@ -1,66 +1,91 @@
 # Thin Fences
 
-With [Dynamic Locomotion](https://www.patreon.com/c/MrRealistic), CJ also climbs thin fences and the rims of flat roofs, and short drops look right.
+Improves climbing and jumping with [Dynamic Locomotion](https://www.patreon.com/c/MrRealistic). CJ can also climb thin fences and the low rims of flat roofs, jumps over a gap to a wall, holds on to a car that drives, and no longer climbs through ceilings.
 
-An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
+This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
 ## What you need
 
-- GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
+- GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
 - [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 - [Dynamic Locomotion](https://www.patreon.com/c/MrRealistic), the build of 4 December 2026.
+- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw), to build the add-on. There is no finished file to download yet.
 
 ## Install
 
 1. Install everything under "What you need".
-2. Build the add-on, see "Build". There are no ready builds here yet.
-3. Close the game and put the `.asi` file into a new folder in `modloader`, for example `modloader/Thin Fences/`.
-4. Start the game. The `.log` file next to the add-on says whether it works. To remove the add-on, delete the file again.
+2. Download this repository and build the add-on, see [Build and tests](#build-and-tests). You get the file `AppRecipes.ThinFences.asi`.
+3. Close the game. Make a new folder in `modloader`, for example `modloader/Thin Fences`, and copy `AppRecipes.ThinFences.asi` into it.
+4. Start the game and load a save. Then open `AppRecipes.ThinFences.log`, which is in the same folder. The line `1.5.0 on.` means that the add-on works.
 
-I install my own setup with [App Recipes](https://github.com/Jorl17/app-recipes), my personal tool that puts a whole modded game together from a recipe. You do not need it for this add-on.
+To remove the add-on, delete that folder.
+
+I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
 
 ## How it works
 
-AppRecipes.ThinFences.asi 1.5.0: makes jumps at fences and roofs and short drops work with Dynamic Locomotion, in GTA San Andreas 1.0 US.
+We change Dynamic Locomotion in memory, only in the build that is listed above. These are the problems and what we do about them.
 
-- The collision of some fences, for example around the trailer park in Angel Pine, is a sheet without thickness. Dynamic Locomotion
-  finds the face of an obstacle, and then looks straight down at five places behind the face for its top. A sheet has no top. When
-  nothing is found 4 cm behind the face, we follow the sheet upwards to its edge and use that.
-- The game returns the same normal for both sides of a sheet, and Dynamic Locomotion ignores a face with a normal that points away
-  from CJ. We turn that normal around, so both sides work.
-  The same for a floor or roof with a normal that points down, which some models of the game have too.
-- A jump that is pressed early waits until the obstacle is within reach, but the obstacle was only looked for up to 0.4 m past that.
-  We look as far as he can run in the time that a jump may wait.
-- When he is stuck in a jump, Dynamic Locomotion gives him more speed in every frame, up to 35 m/s. The game hurts someone who lands
-  with more than 12.5 m/s. We limit the speed over the ground in a jump. The speed upwards has a limit for the same reason: when his
-  legs were stuck at the edge of a roof, the jump threw him 2 m into the air as soon as they came free.
-- A climb at an angle carries him sideways. Next to a corner he ended up beside the obstacle, holding on to nothing. We work out where
-  the climb ends, and without a floor there he only jumps.
-- When he held on to a car that drove away, he stayed behind, holding on to nothing. Now he moves with the car. From 10 m/s it throws him
-  off, with the speed of the car.
-- With a gap between him and a wall, he walked through the air to the wall and climbed. Now he jumps over the gap and grabs the edge.
-- In the air he only grabs an edge with room on top. The low rim around a flat roof counts as a thin wall without room, even when
-  the roof is just behind it. We mark such an edge as one with room, for a climb from the ground too.
-- Indoors, the floor of an attic counted as the top of the wall, and he climbed through the ceiling. An edge counts only when there is a
-  free way to it.
-- When he walks off something low, he had the animation of a real fall. He has the one of a hop down now.
+**Climbing**
 
-Dynamic Locomotion has messages about its decisions that it sends nowhere. We put them in our log.
+- **Thin fences.** Some fences, for example around the trailer park in Angel Pine, are a sheet without thickness. The mod finds the face of an obstacle and then looks straight down behind it for the top, but a sheet has no top. When nothing is found 4 cm behind the face, we follow the sheet up to its edge.
+- **The other side of a fence.** The game returns the same direction for both sides of a sheet, and the mod ignores a face that points away from CJ. We turn the direction around. We do the same for floors and roofs that point down.
+- **Rims of flat roofs.** A low rim counts as a thin wall without room on top, even when the roof is just behind it. We mark such an edge as one with room.
+- **Corners.** A climb at an angle moves CJ sideways, so next to a corner he could end up beside the obstacle. We calculate where the climb ends. When there is no floor, he only jumps.
+- **Ceilings.** Indoors, the floor of an attic could count as the top of a wall. An edge counts only when there is a free way to it.
+- **Cars.** When a car drove away, CJ stayed behind in the air. He now moves with the car, and from 10 m/s it throws him off.
 
-## Addresses
+**Jumping**
 
-What we read, call or change in `gta_sa.exe` 1.0 US, with the names from the source:
+- **Early jumps.** A jump that you press early waits until the obstacle is within reach, but the mod looked only 0.4 m further than that. We look as far as he can run in that time.
+- **Gaps.** With a gap before a wall, CJ walked through the air. He now jumps over the gap and grabs the edge.
+- **Speed.** When CJ is stuck in a jump, the mod gives him more speed in every frame, up to 35 m/s. He is hurt when he lands with more than 12.5 m/s, and he could be thrown 2 m into the air. We limit the speed over the ground and upwards.
+- **Short drops.** When he walks off something low, he now has the animation of a hop and not that of a fall.
 
-| Address | Name | |
+Dynamic Locomotion also creates messages about its decisions that are normally not written anywhere. We write them to our log.
+
+### Addresses in gta_sa.exe 1.0 US
+
+We read, call or change these addresses:
+
+| Address | Name in the source | What it is |
 |---|---|---|
 | `0x53E981` | `GAME_PROCESS_CALL` | in Idle: call CGame::Process |
+| `0x56BA00` | `LINE_OF_SIGHT` | CWorld::ProcessLineOfSight |
+| `0xB74494` | `VEHICLE_POOL` | the list of vehicles |
+| `0xB7CD98` | `PLAYER` | CWorld::Players[0].m_pPed |
 
-## Build
+### Offsets in DynamicLocomotion.asi of 4 December 2026
 
-`sh build.sh`, with the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (i686) in `PATH`.
+The offsets count from the start of the loaded file:
 
-Tests: `test_ceilings.c`, `test_thin_fences.c`. The comment at the top of each one says how to run it.
+| Address | Name in the source | What it is |
+|---|---|---|
+| `0x4E90` | `FIND_LEDGE` | SAWorld::FindLedge, finds an edge from the ground |
+| `0x4F05` | `LOOK_AHEAD_LOAD` | in FindLedge: how far to look past the reach |
+| `0x57FB` | `TOP_CALL` | in FindLedge: looks for the top of an obstacle |
+| `0x68D0` | `FIND_GRAB` | SAWorld::FindGrab, finds an edge in the air |
+| `0xC166` | `POSITION_CALL` | sets the position of CJ while he climbs or holds on |
+| `0xC17D` | `HEADING_CALL` | the same for his direction |
+| `0xC209` | `SPEED_CALL` | in OnPlayerAnimUpdated: the speed in a jump |
+| `0x1FFD0` | `FALL` | Traversal::Fall, starts a fall |
+| `0x634DC` | `JUMP_STATE` | 0 when CJ does not jump, climb or land |
+| `0x634F8` | `MESSAGES` | the function that gets the messages |
+| `0x6433C` | `JUMP_BUFFER` | how long a jump may wait, in seconds |
+
+## Build and tests
+
+Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+
+    sh build.sh
+
+`build.sh` builds the add-on and both tests.
+
+The tests cannot run from this repository alone. Both use your own `DynamicLocomotion.asi`, but they also need data that is not here:
+
+- `test_thin_fences.exe <DynamicLocomotion.asi> <fence.txt> <settings.bin>` checks climbs over the fence of the trailer park from both sides. `fence.txt` contains the collision of that fence, and `settings.bin` contains the settings of the mod, copied from its memory while the game ran.
+- `test_ceilings.exe <gta_sa.exe> <DynamicLocomotion.asi> <settings.bin> <rooms.bin>` looks for climbs through ceilings. `export_rooms.py` writes `rooms.bin`. For this, this folder must be in your copy of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), next to its folder `walk-in-rooms`, with the rooms already built.
 
 ## Licence
 
-GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods to their authors. This project has no connection to them.
+GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods belong to their authors. This project has no connection to them.
