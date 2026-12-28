@@ -42,7 +42,7 @@ We change [Dynamic Locomotion](https://www.patreon.com/c/MrRealistic) in memory,
 - **Speed.** When CJ is stuck in a jump, the mod gives him more speed in every frame, up to 35 m/s. He is hurt when he lands with more than 12.5 m/s, and he could be thrown 2 m into the air. We limit the speed over the ground and upwards.
 - **Short drops.** When he walks off something low, he now has the animation of a hop and not that of a fall.
 
-[Dynamic Locomotion](https://www.patreon.com/c/MrRealistic) also creates messages about its decisions that are normally not written anywhere. We write them to our log.
+[Dynamic Locomotion](https://www.patreon.com/c/MrRealistic) also creates messages about each climb that are normally not written anywhere. We write them to our log.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -83,7 +83,7 @@ Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in 
 
 The tests cannot run from this repository alone. Both use your own `DynamicLocomotion.asi`, but they also need data that is not here:
 
-- `test_thin_fences.exe <DynamicLocomotion.asi> <fence.txt> <settings.bin>` checks climbs over the fence of the trailer park from both sides. `fence.txt` contains the collision of that fence, and `settings.bin` contains the settings of the mod, copied from its memory while the game ran.
+- `test_thin_fences.exe <DynamicLocomotion.asi> <fence.txt> <settings.bin>` checks climbs over the fence of the trailer park from both sides. `fence.txt` contains the collision of that fence, and `settings.bin` contains the settings of the mod, copied from memory while the game ran.
 - `test_ceilings.exe <gta_sa.exe> <DynamicLocomotion.asi> <settings.bin> <rooms.bin>` looks for climbs through ceilings. `export_rooms.py` writes `rooms.bin`. For this, this folder must be in your copy of [Walk-in Rooms](https://github.com/Jorl17/gtasa-walk-in-rooms), next to its folder `walk-in-rooms`, with the rooms already built.
 
 ## Licence
